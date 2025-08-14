@@ -1,0 +1,1024 @@
+/**
+ * @name AestheticCord
+ * @author duckyonquack999
+ * @version 2.0.2
+ * @source https://github.com/duckyonquack999/
+ * @website https://github.com/duckyonquack999/
+ * @description A modern, performant, and visually cohesive theme for Discord with glass-like appearance, integrated with FrostedGlass and DiscordPlus features, enhanced with fancy animations and performance optimizations based on reference UI
+ * @authorId 282354969376456704
+*/
+
+@import url("https://ungiglio.github.io/DiscordDiscordia/awkglass_code/colored_mentions/mentions.css"); /* credits to davart154 for the original code */
+@import url('https://monstrousdev.github.io/themes/addons/user-tags.css');
+@import url('https://refact0r.github.io/system24/src/main.css');
+@import url("https://discordstyles.github.io/FrostedGlass/dist/FrostedGlass.css");
+@import url("https://plusinsta.github.io/discord-plus/src/DiscordPlus-source.theme.css");
+
+/*=====================================================
+  THEME CONFIGURATION AND VARIABLES
+=====================================================*/
+:root {
+  /* Performance Optimization */
+  --hardware-acceleration: translateZ(0);
+  --animation-reduce-motion: 0.001s;
+  --debounce-delay: 100ms; /* Reduces frequent reflows */
+  --enable-animations: 1; /* Toggle for animations */
+  
+  /* Core Theme Colors */
+  --primary-color: 208, 34, 86;
+  --secondary-color: 220, 163, 46;
+  --accent-color: 188, 19, 254;
+  
+  /* Background & Glass Effect */
+  --glass-opacity: 0.4;
+  --glass-blur: 10px;
+  --glass-border: 1px;
+  --glass-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+  --background-image: url('https://i.imgur.com/kYW2H5C.jpg');
+  --background-image-blur: 5px;
+  --background-image-size: cover;
+  --background-image-position: center;
+  --popout-modal-image: var(--background-image);
+  --popout-modal-blur: 5px;
+  --popout-modal-size: cover;
+  --popout-modal-position: center;
+  --home-button-image: url('https://gibbu.github.io/BetterDiscord-Themes/FrostedGlass/assets/discord.svg');
+  --home-button-size: cover;
+  --home-button-position: center;
+  --serverlist-brightness: 0.8;
+  --left-brightness: 0.6;
+  --middle-brightness: 0.6;
+  --right-brightness: 0.6;
+  --popout-modal-brightness: 0.75;
+
+  /* Gradient variables */
+  --gradient-primary: 208,34,86;
+  --gradient-secondary: 220,163,46;
+  --gradient-direction: 320deg;
+
+  /* Tint variables */
+  --tint-colour: 255,51,159;
+  --tint-brightness: 0;
+
+  /* Layout & Spacing */
+  --spacing-xs: 4px;
+  --spacing-sm: 8px;
+  --spacing-md: 16px;
+  --spacing-lg: 24px;
+  --border-radius: 8px;
+  --window-padding: 20px;
+  --window-roundness: 10px;
+  --dplus-spacing-ui: 10px;
+  --dplus-spacing-app: 10px;
+
+  /* Animation Timings */
+  --transition-fast: 0.2s ease;
+  --transition-normal: 0.3s ease;
+  --transition-slow: 0.5s ease;
+  --animation-duration: 0.5s;
+  --animation-easing: cubic-bezier(0.25, 0.8, 0.5, 1);
+
+  /* Z-Index Layers */
+  --z-base: 1;
+  --z-above: 10;
+  --z-modal: 100;
+  --z-overlay: 1000;
+
+  /* Existing Theme Variables */
+  --rgb-highlight: var(--primary-color);
+  --rgb-close-button: var(--primary-color);
+  --rgb-online-color: 31, 92, 171;
+  --rgb-afk-color: var(--secondary-color);
+  --rgb-dnd-color: var(--primary-color);
+  --rgb-streaming-color: var(--accent-color);
+  
+  /* Enhanced Glass Properties */
+  --scrollbar-colour: rgba(255,255,255,0.05);
+  --link-colour: #00b0f4;
+  --base-blur: 10px;
+  --base-background-opacity: 0.4;
+  --base-border-opacity: 0.3;
+  --base-transition: 0.3s ease;
+  --base-border-radius: 8px;
+  --shadow-intensity: 0 4px 30px rgba(0, 0, 0, 0.1);
+
+  /* DiscordPlus Integration */
+  --dplus-backdrop: url('https://i.imgur.com/3AiL3yN.png');
+  --dplus-accent-color-hue: 320;
+  --dplus-accent-color-saturation: 60%;
+  --dplus-accent-color-lightness: 31%;
+  --dplus-foreground-color-hue-base: 210;
+  --dplus-foreground-color-hue-links: 197;
+  --dplus-foreground-color-saturation-amount: 1;
+  --dplus-foreground-color-lightness-amount: 1;
+  --dplus-background-color-hue: 320;
+  --dplus-background-color-saturation-amount: 1;
+  --dplus-background-color-lightness-amount: 1;
+  --dplus-background-color-alpha: 0.8;
+  --dplus-font-ui: 'Poppins';
+  --dplus-font-body: 'Roboto';
+  --dplus-font-header: 'Righteous';
+  --dplus-radius-ui: 10px;
+  --dplus-radius-avatar: 20%;
+  --dplus-radius-server: 20%;
+  --dplus-icon-avatar-chat: 64px;
+  --dplus-icon-avatar-list: 32px;
+  --dplus-icon-avatar-profile: 80px;
+  --dplus-icon-server-sidebar: 48px;
+  --dplus-icon-server-list: 32px;
+  --dplus-icon-home-dark: url(https://plusinsta.github.io/discord-plus/assets/discord/home_dark.svg);
+  --dplus-icon-home-light: url(https://plusinsta.github.io/discord-plus/assets/discord/home_light.svg);
+
+  /* Enhanced Font Stack */
+  --font-primary: 'gg sans', 'Noto Sans', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  --font-display: 'gg sans', 'Noto Sans', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  --font-headline: 'ABC Ginto Nord', 'Noto Sans', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  --font-code: 'gg mono', 'Source Code Pro', Consolas, 'Andale Mono WT', 'Andale Mono', 'Lucida Console', 'Lucida Sans Typewriter', 'DejaVu Sans Mono', 'Bitstream Vera Sans Mono', 'Liberation Mono', 'Nimbus Mono L', Monaco, 'Courier New', Courier, monospace;
+  --font-clan-body: Fraunces, 'gg sans', serif, 'Noto Sans', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  --font-clan-signature: Corinthia, 'gg sans', cursive, 'Noto Sans', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  --font-display-marketing: 'ABC Ginto Nord', 'gg sans', serif, 'Noto Sans', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  --font-mono: 'DM Mono', var(--font-code);
+  --label-font-weight: 500;
+  --corner-text: 'FemboyCord';
+
+  /* Enhanced Background Colors */
+  --bg-0: rgba(34, 34, 34, var(--base-background-opacity));
+  --bg-1: rgba(34, 34, 34, 0.3);
+  --bg-2: rgba(34, 34, 34, 0.2);
+  --bg-3: rgba(34, 34, 34, 0.5);
+
+  /* State Modifiers */
+  --hover: rgba(208, 34, 86, 0.1);
+  --active: rgba(208, 34, 86, 0.2);
+  --selected: var(--active);
+
+  /* Enhanced Text Colors */
+  --txt-dark: var(--bg-0);
+  --txt-link: rgba(208, 34, 86, 1);
+  --txt-0: rgba(255, 255, 255, 0.95);
+  --txt-1: rgba(255, 255, 255, 0.85);
+  --txt-2: rgba(255, 255, 255, 0.7);
+  --txt-3: rgba(255, 255, 255, 0.5);
+
+  /* Enhanced Accent Colors */
+  --acc-0: rgba(208, 34, 86, 1);
+  --acc-1: rgba(220, 163, 46, 1);
+  --acc-2: rgba(188, 19, 254, 1);
+
+  /* Enhanced Borders */
+  --border-width: 2px;
+  --border-color: rgba(255, 255, 255, 0.1);
+  --border-hover-color: rgba(208, 34, 86, 0.8);
+  --border-transition: var(--transition-time) ease;
+
+  /* Enhanced Status Colors */
+  --online-dot: rgb(var(--rgb-online-color));
+  --dnd-dot: rgb(var(--rgb-dnd-color));
+  --idle-dot: rgb(var(--rgb-afk-color));
+  --streaming-dot: rgb(var(--rgb-streaming-color));
+
+  /* Enhanced Mention Colors */
+  --mention-txt: rgb(var(--rgb-highlight));
+  --mention-bg: rgba(208, 34, 86, 0.1);
+  --mention-overlay: rgba(208, 34, 86, 0.1);
+  --mention-hover-overlay: rgba(208, 34, 86, 0.15);
+  --reply-overlay: var(--active);
+  --reply-hover-overlay: var(--hover);
+
+  /* Enhanced Color Shades */
+  --pink: rgb(208, 34, 86);
+  --pink-1: rgba(208, 34, 86, 0.8);
+  --pink-2: rgba(208, 34, 86, 0.6);
+  --purple: rgb(188, 19, 254);
+  --purple-1: rgba(188, 19, 254, 0.8);
+  --purple-2: rgba(188, 19, 254, 0.6);
+  --cyan: rgb(78, 209, 203);
+  --yellow: rgb(var(--rgb-afk-color));
+  --green: rgb(var(--rgb-online-color));
+  --green-1: rgba(31, 92, 171, 0.8);
+  --green-2: rgba(31, 92, 171, 0.6);
+
+  /* Original Variables Continued */
+  --transition-time: .3s;
+  --show-original-title: 0;
+  --show-custom-title: 1;
+  --custom-title-text: "FemboyCord";
+  --custom-title-font-size: 18px;
+  --custom-title-font-weight: normal;
+  --custom-title-margin-top: 0px;
+  --custom-title-margin-left: 10px;
+  --custom-channel-header-color: rgb(241, 236, 247);
+  --custom-channel-icon: rgb(153, 118, 187);
+  --custom-selected-channel-color: rgb(78, 209, 203);
+  --cat-custom-color-rgba: 120, 138, 167;
+  --cat-custom-color: rgb(var(--cat-custom-color-rgba));
+  --darkPurple-background: rgb(46, 0, 58);
+  --HSL-server-icon-size: 45px;
+  --HSL-server-spacing: 10px;
+  --HSL-server-direction: column;
+
+  /* Do not touch */
+  --update-notice-1: none;
+}
+
+/* Theme-specific overrides */
+.theme-dark {
+  --background-primary: rgba(34, 34, 34, var(--base-background-opacity));
+  --background-secondary: rgba(34, 34, 34, 0.3);
+  --background-tertiary: rgba(34, 34, 34, 0.2);
+  --background-floating: rgba(34, 34, 34, 0.5);
+}
+
+.theme-light {
+  --background-primary: rgba(255, 255, 255, 0.9);
+  --foreground: #333;
+  --text-color: #222;
+}
+
+/*=====================================================
+  CORE LAYOUT COMPONENTS
+=====================================================*/
+
+/* Base Layout Enhancement */
+.base-2jDfDU {
+  transform: var(--hardware-acceleration);
+  will-change: transform, opacity;
+  transition: transform var(--transition-normal) ease, opacity var(--transition-normal) ease;
+}
+
+/* Sidebar Navigation */
+.sidebar-1tnWFu {
+  background: rgba(var(--primary-color), 0.1) !important;
+  backdrop-filter: blur(var(--glass-blur));
+  -webkit-backdrop-filter: blur(var(--glass-blur));
+  border-right: var(--glass-border) solid rgba(255, 255, 255, 0.1);
+  padding: var(--spacing-md);
+  transform: var(--hardware-acceleration);
+  will-change: transform;
+  transition: background var(--transition-normal) ease, padding var(--transition-normal) ease;
+}
+
+/* Channel List Container */
+.container-1NXEtd {
+  background: rgba(34, 34, 34, var(--glass-opacity)) !important;
+  margin: var(--spacing-sm);
+  border-radius: var(--border-radius);
+  transform: var(--hardware-acceleration);
+  transition: background var(--transition-normal) ease, margin var(--transition-normal) ease;
+  position: relative;
+  overflow: hidden;
+}
+.container-1NXEtd::before {
+  content: '';
+  position: absolute;
+  width: 0;
+  height: 100%;
+  background: rgba(208, 34, 86, 0.1);
+  transition: width var(--transition-normal) ease;
+  z-index: -1;
+}
+.container-1NXEtd:hover::before {
+  width: 100%;
+}
+
+/* Channel Items */
+.channelRow-4X_3fi {
+  margin: var(--spacing-xs) 0;
+  padding: var(--spacing-sm) var(--spacing-md);
+  border-radius: var(--border-radius);
+  transition: background var(--transition-fast) ease;
+  position: relative;
+}
+
+.channelRow-4X_3fi:hover {
+  background: rgba(var(--primary-color), 0.1) !important;
+  animation: bounceIn 0.3s var(--animation-easing) forwards;
+  animation-play-state: running;
+}
+@supports (animation-play-state: paused) {
+  .channelRow-4X_3fi:hover {
+    animation-play-state: var(--enable-animations, running);
+  }
+}
+
+/* Members List */
+.members-3WRCEx {
+  background: rgba(34, 34, 34, var(--glass-opacity)) !important;
+  border-left: var(--glass-border) solid rgba(255, 255, 255, 0.1);
+  padding: var(--spacing-md);
+  transform: var(--hardware-acceleration);
+  transition: background var(--transition-normal) ease;
+}
+
+/* Enhanced Panel Styling */
+.panels-3wFtMD,
+.container-2cd8Mz,
+.container-1NXEtd,
+.members-3WRCEx {
+  background: var(--bg-1) !important;
+  border: var(--border-width) solid var(--border-color);
+  transition: border-color var(--border-transition), background var(--transition-normal) ease;
+  padding: var(--pad);
+}
+
+.panels-3wFtMD:hover,
+.container-2cd8Mz:hover,
+.container-1NXEtd:hover,
+.members-3WRCEx:hover {
+  border-color: var(--border-hover-color);
+}
+
+/* Enhanced Member List Styling */
+.femboycord-members-container {
+  background: rgba(34,34,34,0.3);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(255,255,255,0.3);
+  border-radius: var(--border-radius);
+  padding: 8px;
+  max-height: 400px;
+  overflow-y: auto;
+  margin: 10px;
+  font-size: 0.9rem;
+  line-height: 1.2;
+  position: relative;
+}
+
+.femboycord-member-item {
+  display: flex;
+  align-items: center;
+  padding: 4px 6px;
+  border-bottom: 1px solid rgba(255,255,255,0.1);
+  transition: background 0.3s ease;
+  position: relative;
+}
+.femboycord-member-item:last-child {
+  border-bottom: none;
+}
+.femboycord-member-item:hover {
+  background: rgba(208,34,86,0.1);
+}
+.femboycord-member-item:hover::before {
+  content: '';
+  position: absolute;
+  width: 5px;
+  height: 5px;
+  background: rgba(208, 34, 86, 0.5);
+  border-radius: 50%;
+  animation: particleAnimation 1s infinite;
+  --x-offset: calc(random() * 30px - 15px);
+  --y-offset: calc(random() * -30px);
+  animation-play-state: var(--enable-animations, running);
+}
+
+.femboycord-member-avatar {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  margin-right: 6px;
+  flex-shrink: 0;
+}
+
+.femboycord-member-name {
+  font-size: clamp(0.8rem, 2vw, 1rem);
+  color: var(--text-color, #fff);
+  font-family: var(--font-primary);
+}
+
+.femboycord-member-status {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: rgb(var(--primary-color)); /* Aligned with image pink accents */
+  margin-left: auto;
+}
+
+/*=====================================================
+  INTERACTIVE ELEMENTS
+=====================================================*/
+
+/* Buttons and Interactive Elements */
+.button-f2h6uQ {
+  background: rgba(var(--primary-color), 0.2);
+  border: var(--glass-border) solid rgba(var(--primary-color), 0.3);
+  border-radius: var(--border-radius);
+  padding: var(--spacing-sm) var(--spacing-md);
+  transition: all var(--transition-normal) ease;
+  transform: var(--hardware-acceleration);
+  will-change: transform, background;
+  position: relative;
+  overflow: hidden;
+}
+
+.button-f2h6uQ:hover {
+  background: rgba(var(--primary-color), 0.3);
+  border-color: rgba(var(--primary-color), 0.5);
+  animation: pulse 0.5s infinite alternate;
+  animation-play-state: var(--enable-animations, running);
+}
+
+.button-f2h6uQ::after {
+  content: '';
+  position: absolute;
+  width: 0;
+  height: 0;
+  background: rgba(208,34,86,0.2);
+  border-radius: 50%;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  transition: width 0.4s ease, height 0.4s ease;
+  animation-play-state: var(--enable-animations, running);
+}
+.button-f2h6uQ:active::after {
+  width: 200px;
+  height: 200px;
+}
+
+/* Folder Animations */
+.folder-241Joy {
+  transition: transform var(--transition-normal) ease;
+  transform-origin: top;
+  will-change: transform;
+}
+
+.folder-241Joy.open {
+  transform: scale(1.02);
+  animation: slideDown 0.3s var(--animation-easing) forwards;
+  animation-play-state: var(--enable-animations, running);
+}
+
+/*=====================================================
+  PERFORMANCE OPTIMIZATIONS
+=====================================================*/
+
+/* Reduce Paint Operations */
+* {
+  backface-visibility: hidden;
+  transform-style: preserve-3d;
+}
+
+/* Hardware Acceleration for Animations */
+.animate-gpu {
+  transform: var(--hardware-acceleration);
+  will-change: transform, opacity;
+  transition: transform var(--transition-normal) ease, opacity var(--transition-normal) ease;
+}
+
+/* Reduced Motion Support */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: var(--animation-reduce-motion) !important;
+    transition-duration: var(--animation-reduce-motion) !important;
+  }
+  :root {
+    --enable-animations: 0;
+  }
+}
+
+/* Lazy Load Animations */
+[data-lazy-load] {
+  opacity: 0;
+  animation: lazyLoadFade 0.5s var(--animation-easing) forwards;
+  animation-delay: var(--debounce-delay);
+  animation-play-state: var(--enable-animations, running);
+}
+@keyframes lazyLoadFade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+/*=====================================================
+  RESPONSIVE DESIGN
+=====================================================*/
+
+@media (max-width: 1200px) {
+  .sidebar-1tnWFu {
+    padding: var(--spacing-sm);
+  }
+  
+  .members-3WRCEx {
+    padding: var(--spacing-sm);
+  }
+}
+
+@media (max-width: 768px) {
+  :root {
+    --spacing-md: 12px;
+    --spacing-lg: 20px;
+  }
+}
+
+/* Additional styling from image reference */
+.chat-2ZfjoI {
+  background: var(--background-secondary) !important;
+  transition: background var(--transition-normal) ease;
+}
+
+.channelTextArea-1FufC0 {
+  background: var(--background-tertiary) !important;
+  border-radius: var(--base-border-radius);
+  margin: 0 16px 24px;
+  transition: background var(--transition-normal) ease;
+}
+
+/* Consistent Scrollbar Styling */
+::-webkit-scrollbar {
+  width: 8px !important;
+}
+
+::-webkit-scrollbar-track {
+  background: rgba(0, 0, 0, 0.1) !important;
+  border-radius: 4px !important;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(208, 34, 86, 0.3) !important;
+  border-radius: 4px !important;
+  transition: background var(--transition-fast) ease;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(208, 34, 86, 0.5) !important;
+}
+
+/* Consistent Modal Styling */
+.modal-3Hrb0S,
+.root-g14mjS {
+  background: var(--background-floating) !important;
+  backdrop-filter: blur(var(--base-blur)) !important;
+  -webkit-backdrop-filter: blur(var(--base-blur)) !important;
+  border-radius: var(--base-border-radius);
+  border: 1px solid rgba(255, 255, 255, var(--base-border-opacity));
+  transition: background var(--transition-normal) ease;
+}
+
+/* Consistent Button Styling */
+.button-f2h6uQ {
+  border-radius: var(--base-border-radius);
+  transition: var(--base-transition);
+}
+
+/* Consistent Tooltip Styling */
+.tooltip-14MtrL {
+  background: var(--background-floating) !important;
+  backdrop-filter: blur(var(--base-blur)) !important;
+  -webkit-backdrop-filter: blur(var(--base-blur)) !important;
+  border-radius: var(--base-border-radius);
+  border: 1px solid rgba(255, 255, 255, var(--base-border-opacity));
+  transition: background var(--transition-normal) ease;
+}
+
+/* Global glass effect for translucent background */
+body {
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  transition: background var(--transition-slow) ease;
+}
+
+/* Glassmorphism container class for overlay elements */
+.femboycord-glass {
+  background: rgba(34, 34, 34, 0.3);
+  border-radius: 8px;
+  box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  position: relative;
+  transition: box-shadow var(--transition-normal) ease;
+}
+.femboycord-glass::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(135deg, rgba(255,255,255,0.1), rgba(0,0,0,0.1));
+  pointer-events: none;
+  z-index: -1;
+  transition: background var(--transition-slow) ease;
+}
+
+/* Optimize animations for smoother performance */
+@keyframes fadeInSlideUp {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 10px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes pulse {
+  from { transform: scale(1); }
+  to { transform: scale(1.05); }
+}
+
+@keyframes slideDown {
+  from { transform: scaleY(0); }
+  to { transform: scaleY(1); }
+}
+
+@keyframes particleAnimation {
+  0% { transform: translate(0, 0) scale(0); opacity: 0.5; }
+  50% { opacity: 1; }
+  100% { transform: translate(var(--x-offset, 20px), var(--y-offset, -20px)) scale(1); opacity: 0; }
+}
+
+@keyframes bounceIn {
+  0% {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+  60% {
+    opacity: 1;
+    transform: scale(1.05);
+  }
+  80% {
+    transform: scale(0.95);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+.femboycord-animate {
+  will-change: transform, opacity;
+  transform: translate3d(0,0,0);
+  animation: fadeInSlideUp 0.5s var(--animation-easing) forwards;
+  animation-play-state: var(--enable-animations, running);
+}
+
+.femboycord-pulse {
+  will-change: transform;
+  transform: translate3d(0,0,0);
+  animation: pulse 0.5s infinite alternate;
+  animation-play-state: var(--enable-animations, running);
+}
+
+.femboycord-shimmer {
+  will-change: background-position;
+  background: linear-gradient(to right, rgba(255,255,255,0.1) 0%, rgba(255,255,255,0.3) 50%, rgba(255,255,255,0.1) 100%);
+  background-size: 1000px 100%;
+  animation: shimmer 2s infinite;
+  animation-play-state: var(--enable-animations, running);
+}
+
+.femboycord-spinner {
+  will-change: transform;
+  transform: translate3d(0,0,0);
+  border: 4px solid rgba(255,255,255,0.1);
+  border-top: 4px solid rgba(208,34,86,0.8);
+  border-radius: 50%;
+  width: 24px;
+  height: 24px;
+  animation: spin 1s linear infinite;
+  animation-play-state: var(--enable-animations, running);
+}
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+.femboycord-hover:hover, a, input:focus, textarea:focus, .femboycord-button:hover {
+  transition-timing-function: cubic-bezier(0.25, 0.8, 0.5, 1);
+}
+
+.femboycord-button {
+  background: rgba(34,34,34,0.5);
+  border: 1px solid rgba(208,34,86,0.8);
+  border-radius: 4px;
+  color: #fff;
+  padding: 0.5rem 1rem;
+  cursor: pointer;
+  transition: background 0.3s ease, box-shadow 0.3s ease;
+  position: relative;
+  overflow: hidden;
+}
+.femboycord-button:hover {
+  background: rgba(34,34,34,0.7);
+  box-shadow: 0 0 8px rgba(208,34,86,0.6);
+}
+
+a {
+  color: rgba(208,34,86,0.8);
+  text-decoration: none;
+  transition: color 0.3s ease;
+}
+a:hover {
+  color: rgba(208,34,86,1);
+}
+
+.monochrome {
+  --rgb-online-color: 208,34,86;
+  --rgb-afk-color: 208,34,86;
+  --rgb-streaming-color: 208,34,86;
+}
+
+.femboycord-ripple {
+  position: relative;
+  overflow: hidden;
+}
+.femboycord-ripple::after {
+  content: '';
+  position: absolute;
+  background: rgba(208,34,86,0.3);
+  width: 100%;
+  height: 100%;
+  top: 0;
+  left: 0;
+  border-radius: inherit;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.5s, transform 0.5s;
+}
+.femboycord-ripple:active::after {
+  transform: scale(2);
+  opacity: 0.5;
+  transition: 0s;
+}
+
+@keyframes gradientAnimation {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+.dynamic-background {
+  background: linear-gradient(-45deg, rgba(208,34,86,0.3), rgba(34,34,34,0.3), rgba(255,255,255,0.1), rgba(220,163,46,0.3));
+  background-size: 400% 400%;
+  animation: gradientAnimation 15s ease infinite;
+  position: relative;
+  animation-play-state: var(--enable-animations, running);
+}
+.dynamic-background::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><circle cx="50" cy="50" r="20" fill="rgba(208,34,86,0.2)" /><animate attributeName="r" values="20;25;20" dur="2s" repeatCount="indefinite" /></svg>');
+  animation: particleAnimation 2s infinite;
+  pointer-events: none;
+  animation-play-state: var(--enable-animations, running);
+}
+
+/* Comprehensive Enhancements: Accessibility, Advanced Glass Effects, and Fallbacks */
+.femboycord-button:focus, a:focus, .femboycord-ripple:focus {
+  outline: 2px solid rgba(208,34,86,1);
+  outline-offset: 2px;
+}
+
+.high-contrast {
+  --rgb-highlight: 0, 0, 0;
+  --rgb-close-button: 0, 0, 0;
+  --rgb-online-color: 0, 0, 0;
+  --rgb-afk-color: 0, 0, 0;
+  --rgb-dnd-color: 0, 0, 0;
+  --rgb-streaming-color: 0, 0, 0;
+  --custom-channel-header-color: #fff;
+  --custom-channel-icon: #fff;
+  --custom-selected-channel-color: #fff;
+  --darkPurple-background: #000;
+}
+
+@supports not ((-webkit-backdrop-filter: blur(0)) or (backdrop-filter: blur(0))) {
+  body {
+    background: rgba(255,255,255,0.2);
+  }
+}
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(208,34,86,0.4) rgba(255,255,255,0.1);
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: rgba(255,255,255,0.15);
+}
+::-webkit-scrollbar-thumb {
+  background-color: rgba(208,34,86,0.5);
+  border-radius: 4px;
+}
+
+.femboycord-bounce {
+  animation: bounceIn 0.7s var(--animation-easing) both;
+  animation-play-state: var(--enable-animations, running);
+}
+
+* {
+  transition: background-color var(--transition-time) ease, color var(--transition-time) ease;
+}
+
+@media (min-width: 1200px) {
+  .container {
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+}
+
+.femboycord-tooltip {
+  position: relative;
+  cursor: pointer;
+}
+.femboycord-tooltip::after {
+  content: attr(data-tooltip);
+  position: absolute;
+  bottom: 110%;
+  left: 50%;
+  transform: translateX(-50%);
+  background: rgba(34, 34, 34, 0.8);
+  color: #fff;
+  padding: 4px 8px;
+  border-radius: 4px;
+  font-size: 12px;
+  white-space: nowrap;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.3s ease, visibility 0.3s ease;
+  pointer-events: none;
+  z-index: 10;
+}
+.femboycord-tooltip:hover::after {
+  opacity: 1;
+  visibility: visible;
+  animation: fadeIn 0.3s ease-out;
+  animation-play-state: var(--enable-animations, running);
+}
+
+.femboycord-sticky {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: rgba(34,34,34,0.8);
+  padding: 10px;
+  transition: background var(--transition-normal) ease;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .femboycord-parallax {
+    transform: translateZ(0);
+    transition: transform 0.2s ease-out;
+  }
+}
+
+.femboycord-modal {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background: rgba(34,34,34,0.85);
+  padding: 1rem;
+  border-radius: var(--border-radius);
+  box-shadow: var(--shadow-intensity);
+  z-index: 999;
+  max-width: 90%;
+  max-height: 90%;
+  overflow: auto;
+  animation: fadeInSlideUp 0.5s var(--animation-easing) forwards;
+  animation-play-state: var(--enable-animations, running);
+}
+
+.femboycord-modal .close-modal {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  background: transparent;
+  border: none;
+  color: #fff;
+  font-size: 1.5rem;
+  cursor: pointer;
+  transition: color 0.3s ease;
+}
+.femboycord-modal .close-modal:hover {
+  color: rgba(208,34,86,1);
+  animation: pulse 0.5s infinite alternate;
+  animation-play-state: var(--enable-animations, running);
+}
+
+h1 {
+  font-size: clamp(2rem, 5vw, 3rem);
+}
+h2 {
+  font-size: clamp(1.75rem, 4vw, 2.5rem);
+}
+h3, h4, h5 {
+  font-size: clamp(1.5rem, 3.5vw, 2rem);
+}
+p, li, span, a {
+  font-size: clamp(1rem, 2.5vw, 1.25rem);
+}
+
+.femboycord-cursor {
+  cursor: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32"><circle cx="16" cy="16" r="10" fill="rgba(208,34,86,0.8)" /></svg>') 16 16, auto;
+}
+
+.container:hover {
+  border: 1px solid rgba(208,34,86,0.2);
+  transition: border 0.3s ease;
+}
+
+.femboycord-footer {
+  position: sticky;
+  bottom: 0;
+  background: rgba(34,34,34,0.8);
+  color: #fff;
+  padding: 10px;
+  text-align: center;
+  z-index: 100;
+}
+
+.femboycord-svg-animated {
+  animation: svgGlow 2s ease-in-out infinite alternate;
+  animation-play-state: var(--enable-animations, running);
+}
+@keyframes svgGlow {
+  from { filter: drop-shadow(0 0 2px rgba(208,34,86,0.5)); }
+  to { filter: drop-shadow(0 0 8px rgba(208,34,86,1)); }
+}
+
+.femboycord-vibrant {
+  transition: filter 0.3s ease;
+}
+.femboycord-vibrant:hover {
+  filter: brightness(1.2);
+}
+
+.container-deep:hover {
+  border: 1px solid rgba(208,34,86,0.8);
+  box-shadow: 0 0 20px rgba(208,34,86,0.5);
+  transition: border 0.3s ease, box-shadow 0.3s ease;
+}
+
+.channel-folder {
+  position: relative;
+}
+
+.channel-folder .folder-bar {
+  display: none;
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  background: rgba(34, 34, 34, 0.4);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border-top: 2px solid rgba(208,34,86,0.8);
+  padding: 4px 8px;
+  border-bottom-left-radius: var(--border-radius);
+  border-bottom-right-radius: var(--border-radius);
+  transition: all 0.3s ease-in-out;
+  overflow-x: auto;
+  white-space: nowrap;
+  z-index: 101;
+}
+
+.channel-folder.open .folder-bar {
+  display: flex;
+  animation: fadeIn 0.3s ease-out;
+  animation-play-state: var(--enable-animations, running);
+}
+
+.channel-folder .folder-bar .channel-item {
+  display: inline-block;
+  margin-right: 8px;
+  color: rgba(208,34,86,0.8);
+  cursor: pointer;
+  transition: color 0.2s ease, transform 0.2s ease;
+}
+
+.channel-folder .folder-bar .channel-item:hover {
+  color: rgba(208,34,86,1);
+  transform: scale(1.05);
+}
+
+@media all {
+  h1 {
+    font-size: clamp(1.8rem, 4.5vw, 2.5rem);
+  }
+  h2 {
+    font-size: clamp(1.4rem, 4vw, 2rem);
+  }
+  h3, h4, h5 {
+    font-size: clamp(1.3rem, 3vw, 1.8rem);
+  }
+  p, li, span, a {
+    font-size: clamp(0.9rem, 2.2vw, 1.1rem);
+  }
+  
+  .femboycord-button {
+    padding: 0.4rem 0.8rem;
+  }
+  
+  .femboycord-modal .close-modal {
+    font-size: 1.3rem;
+  }
+}
